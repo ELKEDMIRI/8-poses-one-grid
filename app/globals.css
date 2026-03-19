@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-ibm-mono: 'IBM Plex Mono', monospace;
+  --font-cormorant: 'Cormorant Garamond', serif;
+  --gold: #C9A86C;
+  --gold-dim: #7A6030;
+  --gold-deep: #3A2E18;
+  --bg: #070707;
+  --surface: #0A0A0A;
+  --surface-raised: #0D0D0D;
+  --border: #131313;
+  --border-raised: #1A1A1A;
+  --text: #DDD5C5;
+  --text-dim: #4A4440;
+  --text-muted: #262220;
+  --green: #4A8A6A;
+  --red: #8A4A4A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: #0D0D0D;
+  color: #EAE2D2;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1E1A14; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #2E2818; }
+
+/* ── Film grain overlay ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+/* ── Animations ── */
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+@keyframes spinRing {
+  to { transform: rotate(360deg); }
+}
+@keyframes textFade {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.7; }
+}
+@keyframes scanDown {
+  0% { top: -3px; opacity: 0; }
+  5% { opacity: 1; }
+  95% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes shimmerSlow {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes imageFadeIn {
+  from { opacity: 0; transform: scale(0.975); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes btnGlint {
+  0%   { transform: translateX(-180%) skewX(-18deg); }
+  100% { transform: translateX(260%)  skewX(-18deg); }
+}
+@keyframes progressGlow {
+  0%, 100% { box-shadow: 0 0 6px rgba(201,168,108,0.25); }
+  50%       { box-shadow: 0 0 12px rgba(201,168,108,0.55); }
+}
+@keyframes borderFlicker {
+  0%, 100% { border-color: #2E2418; }
+  50%       { border-color: #4A3820; }
+}
+
+/* ── Pose card ── */
+.pose-card-img {
+  animation: imageFadeIn 0.5s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+
+/* ── Scan line ── */
+.scan-line {
+  position: absolute;
+  left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(201,168,108,0.5) 30%, rgba(201,168,108,0.8) 50%, rgba(201,168,108,0.5) 70%, transparent 100%);
+  animation: scanDown 2.2s cubic-bezier(0.4,0,0.6,1) infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ── Shimmer queued ── */
+.queued-shimmer {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, #0A0A0A 20%, #111 50%, #0A0A0A 80%);
+  background-size: 200% 100%;
+  animation: shimmerSlow 2.4s ease-in-out infinite;
+}
+
+/* ── Upload zone ── */
+.upload-zone { transition: border-color 0.3s ease, background 0.3s ease; }
+.upload-zone:hover .upload-change-hint { opacity: 1 !important; background: rgba(0,0,0,0.65) !important; }
+
+/* ── Generate button glint ── */
+.btn-glint {
+  position: absolute; top: 0; bottom: 0; width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.11), transparent);
+  animation: btnGlint 3.5s ease-in-out infinite 0.8s;
+  pointer-events: none;
+}
+
+/* ── Export button ── */
+.export-btn:hover {
+  border-color: #5A4820 !important;
+  color: #C9A86C !important;
+  background: rgba(201,168,108,0.04) !important;
+}
+
+/* ── Pose hover overlay ── */
+.pose-hover-wrap:hover .pose-dl-overlay { background: rgba(0,0,0,0.58) !important; }
+.pose-hover-wrap:hover .pose-dl-btn     { opacity: 1 !important; transform: scale(1) !important; }
+
+/* ── Slide in for content ── */
+.slide-in {
+  animation: slideUp 0.35s ease-out forwards;
+}
